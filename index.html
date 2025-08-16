@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>二维码生成器</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>二维码生成器</h1>
+        
+        <div class="input-section">
+            <div class="form-group">
+                <label for="text-input">输入内容：</label>
+                <textarea id="text-input" placeholder="请输入要生成二维码的文本或链接..." rows="3"></textarea>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="size-input">尺寸：</label>
+                    <input type="range" id="size-input" min="100" max="400" value="200">
+                    <span id="size-value">200px</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="error-level">容错率：</label>
+                    <select id="error-level">
+                        <option value="L">低 (L)</option>
+                        <option value="M" selected>中 (M)</option>
+                        <option value="Q">高 (Q)</option>
+                        <option value="H">最高 (H)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="fg-color">前景色：</label>
+                    <input type="color" id="fg-color" value="#000000">
+                </div>
+                
+                <div class="form-group">
+                    <label for="bg-color">背景色：</label>
+                    <input type="color" id="bg-color" value="#ffffff">
+                </div>
+            </div>
+            
+            <button id="generate-btn">生成二维码</button>
+        </div>
+        
+        <div class="output-section">
+            <div class="qr-container">
+                <div id="qrcode"></div>
+            </div>
+            
+            <div class="download-section">
+                <button id="download-btn" disabled>下载二维码</button>
+                <button id="clear-btn">清除</button>
+            </div>
+        </div>
+        
+        <div class="preset-section">
+            <h3>快速生成</h3>
+            <div class="preset-buttons">
+                <button class="preset-btn" data-text="https://www.baidu.com">百度首页</button>
+                <button class="preset-btn" data-text="Hello World!">Hello World</button>
+                <button class="preset-btn" data-text="微信：your-wechat-id">微信号</button>
+                <button class="preset-btn" data-text="tel:13800138000">电话号码</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
